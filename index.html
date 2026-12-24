@@ -132,9 +132,10 @@
      china: "Kimi 发布地址（中国入口，发布后把 ok.kimi.link 填进来）"
      // 出处：别人做的、照着别人作品做的，都必须写 credit，页面会自动出中英两种说法
      //   credit: { rel: "copy", from: [{ work: "原作名", url: "原作链接", by: "作者", byUrl: "作者或原帖链接" }] }
-     //   rel  关系：copy 临摹练习 / copyUnofficial 临摹练习（非官方）/ redo 同题重做 / index 索引 / archive 存档 / material 引用素材
-     //   kind 前面那个词（可不写，默认「原作」）：site 原站 / prompt 原题 / source 来源 / authors 原作者
+     //   rel  关系：copy 临摹练习 / copyUnofficial 临摹练习（非官方）/ redo 同题重做 / index 索引 / archive 存档 / material 引用素材 / template 套模板做的
+     //   kind 前面那个词（可不写，默认「原作」）：site 原站 / prompt 原题 / source 来源 / authors 原作者 / template 模板
      //   own  版权归谁（可不写，默认「版权归原作者」）：authors / noLicense / cc0 …，或直接写 { zh: "…", en: "…" }
+     //   出处不止一种就写成数组 credit: [{ … }, { … }]，一条占一行
      //   查不到作者就写「原作者待查」，不要猜。英文名不同时加 workEn / byEn
      // 英文版：可选加 titleEn / subEn / descEn / promptLabelEn / promptNoteEn；
      // 中文 prompt 可加 promptEn（英文界面显示为参考译文，可切回原文）
@@ -148,6 +149,10 @@ const EXHIBITIONS = [
     descEn: "A 3D digital museum without walls: 600 floating frames form a slowly turning WebGL cylindrical vortex that flows as you scroll; click any piece to open it full-screen. The collection holds 24 holographic-style digital artworks across six series: portraits, sculpture, flowers, architecture, the cosmos and fluids.",
     sub:   "Holo Gallery — 3D Vortex Exhibition",
     desc:  "一座不设实体墙的 3D 数字美术馆：600 个悬浮画面组成缓缓旋转的 WebGL 圆柱漩涡，滚动驱动流转，点击任意作品打开全屏详情。馆藏 24 件全息风格数字艺术，分属肖像、雕塑、花卉、建筑、星际、流体六个系列。",
+    credit: [
+      { rel: "template", kind: "template", from: [{ work: "Vortex Portfolio Template", by: "待查", byEn: "an unknown author" }], own: { zh: "页面代码是模板原样，图片和文字是自己做的", en: "The page code is the template as is; the images and text are our own" } },
+      { rel: "material", from: [{ work: "Vortex Gallery", url: "https://github.com/J0SUKE/vortex-gallery", by: "Chakib Mazouni", byUrl: "https://tympanus.net/codrops/hub/author/jeanmazouni/" }], own: { zh: "模板里的漩涡动画大段用了它的代码，版权归原作者，原仓没写许可证", en: "The template's vortex reuses large parts of its code; © the author, no licence stated" } }
+    ],
     cover: "https://sunxiaoxi2039-star.github.io/holo-gallery-site/images/portrait_01.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/holo-gallery-site/",
     china: ""   // ← Kimi 发布后，把 https://xxx.ok.kimi.link 填在这里
@@ -189,12 +194,15 @@ const EXHIBITIONS = [
     titleEn: "Habitat · A Corner Among the Pines",
     subEn:  "Habitat — Interactive 3D Home Explorer",
     descEn: "A warm, natural home with no ceiling: orbit freely through the living room, kitchen, dining room, bedroom, bathroom and balcony, and tap any of 32 furniture groups to read about its design. Switch between realistic materials, clay and wireframe; toggle day and night lighting, show or hide furniture, tour room by room, or jump to a floor plan in one click.",
-    promptLabelEn: "Original brief",
+    promptLabelEn: "Original prompt (from the article above)",
+    promptNoteEn: "Written by the article's author, not by us; the finished piece then went through implementation, debugging and browser checks.",
     sub:   "Habitat — Interactive 3D Home Explorer",
-    promptLabel: "原始制作需求",
+    promptLabel: "原题 Prompt（出自上面那篇文章）",
+    promptNote: "题目是文章作者写的，不是自己出的；成品又经过实现、调试和浏览器验证。",
     prompt: "2.创建一个网页，中间展示一套高精度、充满细节的家居建筑 3D 模型（但没有天花板），包含客厅、厨房、餐厅、卧室、卫生间和阳台等多个房间，各个房间、家具都可以单独探索并附带讲解，支持切换三种模型：真实材质、白模效果与线框模式，支持隐藏/显示家具、切换昼夜模式，夜晚模式下模型中自动开启室内灯光，并且每个房间都可以单独进入和浏览，并且支持一键切换至平面图（默认线框模式）",
     promptEn: "2. Build a web page with a highly detailed, high-precision 3D model of a home (but without a ceiling) in the center, including multiple rooms such as a living room, kitchen, dining room, bedroom, bathroom and balcony. Each room and each piece of furniture can be explored individually and comes with an explanation. Support switching between three model modes: realistic materials, clay (white model) and wireframe. Support hiding/showing furniture and toggling day/night mode; in night mode the interior lights turn on automatically. Every room can be entered and browsed individually, and there is a one-click switch to a floor plan (wireframe by default).",
     desc:  "一套没有天花板的温暖自然住宅：自由旋转探索客厅、厨房、餐厅、卧室、卫生间与阳台，点选 32 组家具阅读设计细节。支持真实材质、白模与线框，昼夜灯光、家具显隐、房间漫游及一键平面图。",
+    credit: { rel: "redo", kind: "prompt", from: [{ work: "《实测GPT-6 Astra：曾经的那个OpenAI，回来了》", workEn: "a hands-on GPT-6 Astra review (in Chinese)", url: "https://www.huxiu.com/article/4888844.html", by: "数字生命卡兹克", byEn: "Khazix (数字生命卡兹克)" }], own: { zh: "题目版权归原作者，画面和代码是自己做的", en: "Prompt © its author; the visuals and code are our own" } },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/habitat/cover.png",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/habitat/",
     china: ""
@@ -204,13 +212,18 @@ const EXHIBITIONS = [
     titleEn: "SELENE · Lunar Explorer",
     subEn:  "SELENE — Lunar Surface Explorer",
     descEn: "A six-wheeled rover crawls across a 3D lunar surface, leaving continuous tracks. Study its wheels, suspension and instruments up close, explore craters, rocks and the starry sky, and switch between orbit, onboard and free-roam cameras.",
-    promptLabelEn: "Original brief",
+    promptLabelEn: "Original prompt (from the article above)",
+    promptNoteEn: "Written by the article's author, not by us; the finished piece then went through implementation, debugging and browser checks.",
     sub: "SELENE — Lunar Surface Explorer",
-    promptLabel: "原始制作需求",
+    promptLabel: "原题 Prompt（出自上面那篇文章）",
+    promptNote: "题目是文章作者写的，不是自己出的；成品又经过实现、调试和浏览器验证。",
     prompt: "1. 创建一个网页，中间是一辆高精度、充满细节、极度写实的月面探测车 3D 模型，并且探测车在同样精细真实的月球表面上缓慢行驶，背景为太空，环境并不是二维静态的，可以通过鼠标进行缩放、旋转和自由浏览。",
     promptEn: "1. Build a web page with a high-precision, richly detailed, extremely realistic 3D model of a lunar rover in the center, slowly driving across an equally detailed and realistic lunar surface, with space as the backdrop. The environment is not a static 2D image — you can zoom, rotate and browse freely with the mouse.",
     desc: "六轮探测车在三维月面缓慢行驶，留下连续车辙。自由观察车轮、悬挂与仪器，探索陨石坑、岩石和星空；支持环绕、车载及自由漫游视角。",
-    credit: { rel: "material", kind: "source", from: [{ work: "three.js 示例的地球贴图", workEn: "Earth texture from the three.js examples", url: "https://github.com/mrdoob/three.js/blob/r160/examples/textures/planets/earth_atmos_2048.jpg" }], own: { zh: "three.js 仓库为 MIT 许可，其余是自己做的", en: "three.js is MIT-licensed; the rest is our own" } },
+    credit: [
+      { rel: "redo", kind: "prompt", from: [{ work: "《实测GPT-6 Astra：曾经的那个OpenAI，回来了》", workEn: "a hands-on GPT-6 Astra review (in Chinese)", url: "https://www.huxiu.com/article/4888844.html", by: "数字生命卡兹克", byEn: "Khazix (数字生命卡兹克)" }], own: { zh: "题目版权归原作者，画面和代码是自己做的", en: "Prompt © its author; the visuals and code are our own" } },
+      { rel: "material", kind: "source", from: [{ work: "three.js 示例的地球贴图", workEn: "Earth texture from the three.js examples", url: "https://github.com/mrdoob/three.js/blob/r160/examples/textures/planets/earth_atmos_2048.jpg" }], own: { zh: "three.js 仓库为 MIT 许可", en: "three.js is MIT-licensed" } }
+    ],
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/selene/cover.png",
     intl: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/selene/",
     china: ""
@@ -919,8 +932,8 @@ const I18N = {
     source: "参考来源 ↗",
     rights: "临摹和同题重做的作品，原作版权归各位原作者",
     credit: {
-      rel: { copy: "临摹练习", copyUnofficial: "临摹练习（非官方）", redo: "同题重做", index: "索引", archive: "存档", material: "引用素材" },
-      kind: { work: "原作", site: "原站", prompt: "原题", prompts: "原题", source: "来源", authors: "原作者" },
+      rel: { copy: "临摹练习", copyUnofficial: "临摹练习（非官方）", redo: "同题重做", index: "索引", archive: "存档", material: "引用素材", template: "套模板做的" },
+      kind: { work: "原作", site: "原站", prompt: "原题", prompts: "原题", source: "来源", authors: "原作者", template: "模板" },
       own: { author: "版权归原作者", authors: "原作版权归各位作者", mitGremlin: "原作按 MIT 公开，© Token-Gremlin", cc0: "原作按 CC0 1.0 公开", noLicense: "提示词和原作的版权归原作者，原仓没写许可证" },
       colon: "：", sep: "、", solo: (work, by) => work + "，作者 " + by, many: (work, by) => work + "（" + by + "）",
     },
@@ -944,8 +957,8 @@ const I18N = {
     source: "Source ↗",
     rights: "Original works behind the practice copies and remakes belong to their authors",
     credit: {
-      rel: { copy: "Practice copy", copyUnofficial: "Practice copy (unofficial)", redo: "Same-prompt remake", index: "Index", archive: "Archive", material: "Borrowed material" },
-      kind: { work: "Original", site: "Original site", prompt: "Original prompt", prompts: "Original prompts", source: "Source", authors: "Original authors" },
+      rel: { copy: "Practice copy", copyUnofficial: "Practice copy (unofficial)", redo: "Same-prompt remake", index: "Index", archive: "Archive", material: "Borrowed material", template: "Built on a template" },
+      kind: { work: "Original", site: "Original site", prompt: "Original prompt", prompts: "Original prompts", source: "Source", authors: "Original authors", template: "Template" },
       own: { author: "Rights belong to the original author", authors: "Original works belong to their authors", mitGremlin: "Original released under MIT, © Token-Gremlin", cc0: "Original released under CC0 1.0", noLicense: "Prompt and original work belong to the author; the source repo states no licence" },
       colon: ": ", sep: ", ", solo: (work, by) => work + " by " + by, many: (work, by) => work + " (" + by + ")",
     },
@@ -974,9 +987,10 @@ const resolveEntry = url => localPreview && url?.startsWith("https://sunxiaoxi20
   ? url.replace("https://sunxiaoxi2039-star.github.io/website-showcase-sites/", "../website-showcase-sites/") : url;
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
-/* ── 出处 / Credit：按当前语言把 credit 拼成一行 ─────────────────── */
+/* ── 出处 / Credit：按当前语言把 credit 拼成一行，写成数组就一条一行 ── */
 function creditHtml(c) {
   if (!c) return "";
+  if (Array.isArray(c)) return c.map(creditHtml).join("");
   const T = I18N[lang].credit;
   const link = (text, url) => url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noreferrer">${escapeHtml(text)} ↗</a>` : escapeHtml(text);
   const from = c.from.map(f => {

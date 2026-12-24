@@ -6,6 +6,8 @@
 
 编辑 `index.html` 顶部的 `EXHIBITIONS` 数组，加一段配置（文件内有注释说明），提交即生效。
 
+**出处必填**：别人做的、照着别人作品做的，都要写 `credit`（谁做的、原作链接、跟它是什么关系、版权归谁）。页面会在简介下面自动出一行，中英两种都有；写法见 `index.html` 里的注释。查不到作者就写「原作者待查」，不要猜。#1 全息画廊、#4 Habitat、#5 SELENE 是自己做的，不用写。
+
 ## 如何开启 GitHub Pages
 
 仓库 Settings → Pages → Source 选 `Deploy from a branch` → Branch 选 `main / (root)` → Save。

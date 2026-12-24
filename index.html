@@ -48,6 +48,10 @@
   .ex-sub { margin-top: 8px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
   .ex-desc { margin-top: 18px; font-size: 14px; line-height: 1.85; color: rgba(0,0,0,.72); max-width: 560px; }
 
+  .ex-credit { margin-top: 14px; padding-left: 12px; border-left: 2px solid #bdc8bd; font-size: 12.5px; line-height: 1.85; color: #435d43; max-width: 560px; overflow-wrap: anywhere; }
+  .ex-credit b { font-weight: 600; }
+  .ex-credit a { color: inherit; text-underline-offset: 3px; }
+
   .links { display: flex; flex-direction: column; gap: 10px; }
   @media (max-width: 720px) { .links { grid-column: 2; flex-direction: row; flex-wrap: wrap; } }
   .gate { display: inline-block; font-size: 13px; letter-spacing: .04em; text-decoration: none; color: var(--ink);
@@ -57,7 +61,7 @@
   .gate.off { color: var(--mute); pointer-events: none; border-style: dashed; }
 
   footer { padding: 64px 32px 40px; font-size: 12px; color: var(--mute); letter-spacing: .02em;
-    display: flex; justify-content: space-between; }
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; }
 
   .ex-body > div { min-width: 0; }
   .ex-title a { color: inherit; text-decoration: none; }
@@ -102,7 +106,7 @@
 
 <section class="hero">
   <h1 class="serif" data-i18n="heroTitle">网站画廊</h1>
-  <p data-i18n="heroText">收藏可以亲自体验的网站，也留下制作它们的起点。三个新案例附制作 Prompt，可在首页直接阅读、复制，再打开成品对照探索。</p>
+  <p data-i18n="heroText">收藏可以亲自体验的网站，也留下制作它们的起点。三个新案例附制作 Prompt，可在首页直接阅读、复制，再打开成品对照探索。照着别人作品做的，都写明了原作者和链接。</p>
 </section>
 
 <div class="index-head">
@@ -112,7 +116,7 @@
 <main id="list"></main>
 
 <footer>
-  <span>© <span id="year"></span> Website Gallery</span>
+  <span>© <span id="year"></span> Website Gallery · <span data-i18n="rights">临摹和同题重做的作品，原作版权归各位原作者</span></span>
   <span>GitHub Pages × Kimi</span>
 </footer>
 
@@ -126,6 +130,12 @@
      cover: "封面图地址（可留空，留空则用渐变封面）",
      intl:  "GitHub Pages 地址（国际入口）",
      china: "Kimi 发布地址（中国入口，发布后把 ok.kimi.link 填进来）"
+     // 出处：别人做的、照着别人作品做的，都必须写 credit，页面会自动出中英两种说法
+     //   credit: { rel: "copy", from: [{ work: "原作名", url: "原作链接", by: "作者", byUrl: "作者或原帖链接" }] }
+     //   rel  关系：copy 临摹练习 / copyUnofficial 临摹练习（非官方）/ redo 同题重做 / index 索引 / archive 存档 / material 引用素材
+     //   kind 前面那个词（可不写，默认「原作」）：site 原站 / prompt 原题 / source 来源 / authors 原作者
+     //   own  版权归谁（可不写，默认「版权归原作者」）：authors / noLicense / cc0 …，或直接写 { zh: "…", en: "…" }
+     //   查不到作者就写「原作者待查」，不要猜。英文名不同时加 workEn / byEn
      // 英文版：可选加 titleEn / subEn / descEn / promptLabelEn / promptNoteEn；
      // 中文 prompt 可加 promptEn（英文界面显示为参考译文，可切回原文）
    }
@@ -143,23 +153,31 @@ const EXHIBITIONS = [
     china: ""   // ← Kimi 发布后，把 https://xxx.ok.kimi.link 填在这里
   },
   {
-    title: "MotionSites 复刻站",
-    titleEn: "MotionSites Replica",
-    subEn:  "Motion Sites AI — Full-Site 1:1 Replica · Prompt Hall",
-    descEn: "A 1:1 replica of the entire motionsites.ai site: a dark hero with a cursor-following gradient SUPERPOWERS headline, and 48 case cards in a four-column grid that play local looping videos on hover. Click any card for a detail modal — 19 free cases include the full official prompt with one-click copy; paid cases reproduce the locked-content prompt. The OYLA jewelry card mimics the original motion with a two-frame push-pull lift animation. Every asset is local, so it runs offline.",
-    sub:   "Motion Sites AI — 1:1 整站临摹 · Prompt 展厅",
-    desc:  "对 motionsites.ai 的整站 1:1 复刻：深色首屏配鼠标跟随渐变的 SUPERPOWERS 标题，48 张案例卡片四列网格，悬停即播本地循环视频。点击任意卡片打开详情弹窗——19 个免费案例附官方 Prompt 全文，可一键复制；付费案例还原锁定引导。OYLA 首饰卡以双帧推拉升降动画模拟原站动态。全部资产本地化，离线可运行。",
+    title: "MotionSites 临摹练习（非官方）",
+    titleEn: "MotionSites Practice Copy (Unofficial)",
+    subEn: "A practice copy of the motionsites.ai home page, not the official site",
+    descEn: "A practice copy of the motionsites.ai home page. It is not the official site and nothing is for sale. The exercise was layout and motion: a dark hero with a cursor-following gradient headline, 48 cards in a four-column grid that play previews on hover, and a detail view for each. The design, videos, images and 19 free prompts all come from the original site, and every detail view names the author and links to the original.",
+    sub: "照着 motionsites.ai 首页做的临摹练习，不是官网",
+    desc: "照着 motionsites.ai 首页做的临摹练习，不是官网，也不卖任何东西。练的是版式和动效：深色首屏配跟随鼠标的渐变标题，48 张卡片排成四列网格，悬停播放预览，点开看详情。页面设计、视频、图片和 19 份免费提示词都来自原站，每张卡的弹窗里写着作者和原站链接。",
+    credit: { rel: "copyUnofficial", kind: "site", from: [{ work: "motionsites.ai", url: "https://motionsites.ai/" }], own: { zh: "设计、视频、图片、提示词的版权归 MotionSites 和各位作者", en: "Designs, videos, images and prompts belong to MotionSites and their authors" } },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/motion-sites-ai/assets/cards/card-00.webp",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/motion-sites-ai/",
     china: ""
   },
   {
-    title: "Kimimotion",
-    titleEn: "Kimimotion",
-    subEn:  "Motionsites 1:1 Replica Hall",
-    descEn: "Pixel-accurate replicas of popular motionsites.ai cards: free cards follow the official prompts word for word, paid cards were reverse-engineered frame by frame from screen recordings. Five pages — Legion VPN (Roman warriors in platinum and navy themes), Velorah, Sky Estate, Avant Studio and Art Landing — four of them with AI-generated looping camera-move video backgrounds. Mobile-ready.",
-    sub:   "Motionsites 1:1 临摹展厅",
-    desc:  "对 motionsites.ai 热门卡片的逐像素复刻：免费卡用官方 Prompt 逐字直译，付费卡按录屏逐帧逆向工程。收录 Legion VPN（白金/深蓝双主题罗马战士）、Velorah、Sky Estate、Avant Studio、Art Landing 五页，四页带 AI 生成循环运镜视频背景，移动端已适配。",
+    title: "Kimimotion · MotionSites 临摹练习（非官方）",
+    titleEn: "Kimimotion · MotionSites Practice Copies (Unofficial)",
+    subEn: "Practice copies of five motionsites.ai pages, not the official site",
+    descEn: "Practice copies of five pages from motionsites.ai, not the official site: Legion VPN, Velorah, Sky Estate, Avant Studio and Art Landing. Free ones follow the prompts published on the original site; paid ones were copied from screen recordings. Four of the pages use AI-generated looping video backgrounds. Works on phones. To use these designs, please go to the original site.",
+    sub: "照着 motionsites.ai 五个页面做的临摹练习，不是官网",
+    desc: "照着 motionsites.ai 上五个页面做的临摹练习，不是官网：Legion VPN、Velorah、Sky Estate、Avant Studio、Art Landing。免费的按原站公开的提示词做，付费的照着录屏临摹；其中四页的视频背景是 AI 生成的循环运镜，手机也能看。想用这些设计，请去原站。",
+    credit: { rel: "copyUnofficial", kind: "site", from: [
+      { work: "motionsites.ai", url: "https://motionsites.ai/" },
+      { work: "Velorah", url: "https://motionsites.ai/?prompt=velorah-hero" },
+      { work: "Sky Estate", url: "https://motionsites.ai/?prompt=sky-estate" },
+      { work: "Avant Studio", url: "https://motionsites.ai/?prompt=avant-studio" },
+      { work: "Art Landing", url: "https://motionsites.ai/?prompt=art-landing" },
+    ], own: { zh: "设计和提示词的版权归 MotionSites 和各位作者", en: "Designs and prompts belong to MotionSites and their authors" } },
     cover: "covers/kimimotion.png",
     intl: "https://kimimotion.ok.kimi.link/",
     label: "打开网站",
@@ -210,6 +228,7 @@ const EXHIBITIONS = [
     promptSource: "https://weibo.com/6182606334/5339877644437211",
     promptNote: "根据已完成的小屋模型、六场景与交互逆向整理，可脱离参考视频直接使用；不是归藏原始提示词，也未验证单次输入即可复现相同成品。",
     desc: "可旋转的三维微缩小屋，在夜晚、白天、春、夏、秋、冬六种状态间切换。观察炉火、窗光、花叶和积雪，暂停动画或拖动探索细节。",
+    credit: { rel: "copy", from: [{ work: "Moonlit Forge 演示视频", workEn: "Moonlit Forge demo video", url: "https://weibo.com/6182606334/5339877644437211", by: "归藏", byEn: "Guizang" }] },
     cover: "covers/moonlit-forge.png",
     intl: "https://xiaoxi-moonlit-forge.sun-xiaoxi.chatgpt.site/",
     label: "打开网站",
@@ -224,6 +243,14 @@ const EXHIBITIONS = [
     sub:   "GPT-6 Astra 发布周作品集 · 左右对照",
     promptLabel: "Opus 临摹生成 Prompt",
     desc:  "从 X 与社区整理里选出 GPT-6 Astra 发布周的 6 件作品，用 Claude Opus 5 各自重写一遍做成对照站：1400 米程序化下潜的深海、按运动学解算的 V8 四冲程剖面、带昼夜时间轴的微缩首尔、旋涡天穹下可步行的梵高小镇、双环能量核心产品页，以及会自己弹巴洛克织体的 WebAudio 键盘。每张卡片左边是原作出处与作者，右边可内嵌预览；总览页附逐项对照表与自评还原度，并注明这是按描述重写而非 1:1 复刻。",
+    credit: { rel: "copy", kind: "authors", from: [
+      { by: "@emollick", url: "https://x.com/emollick/status/2095673885605630429" },
+      { by: "@DilumSanjaya", url: "https://x.com/DilumSanjaya/status/2096280244663775423" },
+      { by: "@synabreu", url: "https://x.com/synabreu/status/2096557555086725159" },
+      { by: "@petergostev", url: "https://x.com/petergostev/status/2095776685807346105" },
+      { by: "@oneruofeng", url: "https://x.com/oneruofeng/status/2096551010089263181" },
+      { by: "@DeryaTR_", url: "https://x.com/DeryaTR_/status/2096090915790069857" },
+    ], own: "authors" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/assets/covers/v8-engine.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/",
     china: "",
@@ -240,6 +267,14 @@ const EXHIBITIONS = [
     sub:   "第二轮 · Astra 原作 / Opus 5 / Opus 5.5 并排",
     promptLabel: "三方对照生成 Prompt",
     desc:  "对第一版不满意，换到 Opus 5.5 派了六个隔离记忆的子代理，只凭原作公开资料重新逆向——它们看不到第一版的任何代码和 prompt。三方对照页把 Astra 原作、Opus 5 第一版、Opus 5.5 第二版三栏并排，「三窗同开」可全屏同时运行；每件附 5.5 的思路心得与 prompt，并标明各子代理实际掌握的资料，保证对比公平。",
+    credit: { rel: "copy", kind: "authors", from: [
+      { by: "@emollick", url: "https://x.com/emollick/status/2095673885605630429" },
+      { by: "@DilumSanjaya", url: "https://x.com/DilumSanjaya/status/2096280244663775423" },
+      { by: "@synabreu", url: "https://x.com/synabreu/status/2096557555086725159" },
+      { by: "@petergostev", url: "https://x.com/petergostev/status/2095776685807346105" },
+      { by: "@oneruofeng", url: "https://x.com/oneruofeng/status/2096551010089263181" },
+      { by: "@DeryaTR_", url: "https://x.com/DeryaTR_/status/2096090915790069857" },
+    ], own: "authors" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/works-v2/van-gogh-town/cover.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/compare/",
     china: "",
@@ -257,6 +292,7 @@ const EXHIBITIONS = [
     sub:   "第二轮 · 原作 ABYSSAL（@emollick）",
     promptLabel: "Opus 5.5 独立逆向 Prompt",
     desc:  "three.js + 手写着色器，零外部素材：一套水体光学模型统一处理颜色衰减、焦散、光柱、阴影与头灯；32 种程序化动物会成群、惊散、觅食、上浮换气；同一个种子长出从海面到 1400 米的连续海洋。",
+    credit: { rel: "copy", from: [{ work: "ABYSSAL: The Living Deep", url: "https://abyssal-living-deep.netlify.app", by: "@emollick", byUrl: "https://x.com/emollick/status/2095673885605630429" }], own: "mitGremlin" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/works-v2/abyssal/cover.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/works-v2/abyssal/",
     china: "",
@@ -274,6 +310,7 @@ const EXHIBITIONS = [
     sub:   "第二轮 · 原作 Interactive V8 Engine（@DilumSanjaya）",
     promptLabel: "Opus 5.5 独立逆向 Prompt",
     desc:  "一套物理模型同时驱动 3D 与所有图表：点火顺序反推曲拐相位、按升程曲线造凸轮型线、缸压按热力学计算；改点火提前角 / 节气门 / 凸轮相位会实时重算峰值与爆震风险；外观 / 剖切 / 透视 / 原理图四视图。",
+    credit: { rel: "copy", from: [{ work: "Interactive V8 Engine", url: "https://x.com/DilumSanjaya/status/2096280244663775423", by: "@DilumSanjaya" }] },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/works-v2/v8-engine/cover.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/works-v2/v8-engine/",
     china: "",
@@ -291,6 +328,7 @@ const EXHIBITIONS = [
     sub:   "第二轮 · 原作 Seoul 3D Atlas（@synabreu）",
     promptLabel: "Opus 5.5 独立逆向 Prompt",
     desc:  "真实地理数据的首尔沙盘：约 40 万栋建筑（Overture / OSM）+ AWS 真实地形 + 25 个区，汉江画进地形着色器、岸线精度约 10 m；22 处地标巡游、昼夜连续变化，另有季节、雨雪、车流与盘浦大桥喷泉。",
+    credit: { rel: "copy", from: [{ work: "Seoul 3D Atlas", url: "https://seoul-3d-atlas.synabreu.chatgpt.site/", by: "@synabreu", byUrl: "https://x.com/synabreu/status/2096557555086725159" }], own: { zh: "原作版权归原作者；地图数据 © OpenStreetMap 贡献者、Overture Maps", en: "Original © its author; map data © OpenStreetMap contributors and Overture Maps" } },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/works-v2/seoul-atlas/cover.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/works-v2/seoul-atlas/",
     china: "",
@@ -308,6 +346,7 @@ const EXHIBITIONS = [
     sub:   "第二轮 · 原作 Walk Through Van Gogh（@petergostev）",
     promptLabel: "Opus 5.5 独立逆向 Prompt",
     desc:  "Three.js r186 + 全手写着色器：笔触固定在世界空间逐像素生成，光照按笔触量化；六个画区缝成一块地理，走进哪个画区天色就变成哪幅画。",
+    credit: { rel: "copy", from: [{ work: "Walk Through Van Gogh", url: "https://van-goghs-town.surge.sh/", by: "@petergostev", byUrl: "https://x.com/petergostev/status/2095776685807346105" }] },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/works-v2/van-gogh-town/cover.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/works-v2/van-gogh-town/",
     china: "",
@@ -325,6 +364,7 @@ const EXHIBITIONS = [
     sub:   "第二轮 · 原作 Orbital Core Showcase（@oneruofeng）",
     promptLabel: "Opus 5.5 独立逆向 Prompt",
     desc:  "程序化扫掠的硬表面 + PBR + 辉光后期；两道环做成可独立转动的万向节，四种模式（轨道/脉冲/静止/拆解）+ WebAudio 声音。",
+    credit: { rel: "copy", from: [{ work: "Orbital Core Showcase", url: "https://orbital-core-showcase.wangruofeng007.workers.dev", by: "@oneruofeng", byUrl: "https://x.com/oneruofeng/status/2096551010089263181" }] },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/works-v2/orbital-core/cover.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/works-v2/orbital-core/",
     china: "",
@@ -341,6 +381,7 @@ const EXHIBITIONS = [
     sub:   "Opus 临摹 · 原作 ABYSSAL: The Living Deep（@emollick）",
     promptLabel: "Opus 临摹生成 Prompt",
     desc:  "按种子生成的一片海：从阳光珊瑚礁一路下潜到 1400 米的深渊热液区，五个深度分区各有自己的雾色与光强。成片的珊瑚、随洋流摆动的海藻、绕圈巡游的鱼群与扇动胸鳍的蝠鲼、脉动的热液喷口，换一个种子整片海重新长一遍。",
+    credit: { rel: "copy", from: [{ work: "ABYSSAL: The Living Deep", url: "https://abyssal-living-deep.netlify.app", by: "@emollick", byUrl: "https://x.com/emollick/status/2095673885605630429" }], own: "mitGremlin" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/assets/covers/abyssal.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/works/abyssal/",
     china: "",
@@ -356,6 +397,7 @@ const EXHIBITIONS = [
     sub:   "Opus 临摹 · 原作 Interactive V8 Engine（@DilumSanjaya）",
     promptLabel: "Opus 临摹生成 Prompt",
     desc:  "按真实运动学跑的 V8：十字平面曲轴、90° 夹角两列缸，活塞位移由曲柄连杆公式解算，点火顺序 1-8-4-3-6-5-7-2。气门升程、缸压条、火花塞点火与剖切缸体都能实时看，点任意一缸锁定观察它此刻在走哪个冲程。",
+    credit: { rel: "copy", from: [{ work: "Interactive V8 Engine", url: "https://x.com/DilumSanjaya/status/2096280244663775423", by: "@DilumSanjaya" }] },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/assets/covers/v8-engine.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/works/v8-engine/",
     china: "",
@@ -371,6 +413,7 @@ const EXHIBITIONS = [
     sub:   "Opus 临摹 · 原作 Seoul 3D Atlas（@synabreu）",
     promptLabel: "Opus 临摹生成 Prompt",
     desc:  "微缩首尔：汉江横穿城市、三座桥、六个城区上千栋程序化楼房，窗格是运行时用 Canvas 画出来的贴图。N 首尔塔、乐天世界塔、景福宫、东大门 DDP、63 大厦五处地标可点击飞越，一条时间轴把正午推到凌晨两点。",
+    credit: { rel: "copy", from: [{ work: "Seoul 3D Atlas", url: "https://seoul-3d-atlas.synabreu.chatgpt.site/", by: "@synabreu", byUrl: "https://x.com/synabreu/status/2096557555086725159" }] },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/assets/covers/seoul-atlas.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/works/seoul-atlas/",
     china: "",
@@ -386,6 +429,7 @@ const EXHIBITIONS = [
     sub:   "Opus 临摹 · 原作 Walk Through Van Gogh（@petergostev）",
     promptLabel: "Opus 临摹生成 Prompt",
     desc:  "第一人称走进四幅画：天穹用两次域扭曲的噪声卷成《星月夜》的旋涡笔触，地面铺一万八千根实例化笔触草与麦浪。黄房子、夜间露天咖啡座、奥维尔教堂、罗纳河的星夜，走近任意一处会淡入那幅画的名字。",
+    credit: { rel: "copy", from: [{ work: "Walk Through Van Gogh", url: "https://van-goghs-town.surge.sh/", by: "@petergostev", byUrl: "https://x.com/petergostev/status/2095776685807346105" }] },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/assets/covers/van-gogh-town.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/works/van-gogh-town/",
     china: "",
@@ -401,6 +445,7 @@ const EXHIBITIONS = [
     sub:   "Opus 临摹 · 原作 Orbital Core Showcase（@oneruofeng）",
     promptLabel: "Opus 临摹生成 Prompt",
     desc:  "纯程序化几何的能量核心产品页：菲涅尔辉光壳、抖动的等离子丝、两组反向自转的环与十二枚约束模块，悬停弹出规格，爆炸视图把整机拆开。能量与转速滑杆同时驱动亮度、灯光、粒子与左栏参数。",
+    credit: { rel: "copy", from: [{ work: "Orbital Core Showcase", url: "https://orbital-core-showcase.wangruofeng007.workers.dev", by: "@oneruofeng", byUrl: "https://x.com/oneruofeng/status/2096551010089263181" }] },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/assets/covers/orbital-core.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/works/orbital-core/",
     china: "",
@@ -416,6 +461,7 @@ const EXHIBITIONS = [
     sub:   "Opus 临摹 · 原作 Brandenburg Piano（@DeryaTR_）",
     promptLabel: "Opus 临摹生成 Prompt",
     desc:  "会自己弹巴赫式织体的 3D 键盘：WebAudio 合成的羽管键琴音色，按 BWV 1048 第一乐章的写法生成 G 大调乐句——右手连绵十六分音符压在行走低音上。音符条从上方落到琴键触发按键与光晕，也可以自己上手弹。",
+    credit: { rel: "copy", from: [{ work: "Brandenburg Piano", url: "https://brandenburg-piano.vercel.app/", by: "@DeryaTR_", byUrl: "https://x.com/DeryaTR_/status/2096090915790069857" }] },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/assets/covers/brandenburg-piano.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/works/brandenburg-piano/",
     china: "",
@@ -431,6 +477,7 @@ const EXHIBITIONS = [
     sub:   "128 件发布周作品索引 · 每条带复刻 prompt",
     promptLabel: "Opus 临摹生成 Prompt",
     desc:  "GPT-6 Astra 发布周公开作品的索引：游戏 48、网页应用 51、Blender/3D 23、视频 4、绘画 2，其中 52 件有可直接打开的 live demo。可按分类筛选与关键词搜索，每张卡片挂一条按描述反推的复刻 prompt，已临摹的 6 件一键跳到本站版本。",
+    credit: { rel: "index", kind: "source", from: [{ work: "awesome-gpt-6-astra", url: "https://github.com/magiccreator-ai/awesome-gpt-6-astra", by: "magiccreator-ai" }], own: { zh: "128 件作品的版权归各位作者，每条都附原帖或原作链接", en: "All 128 works belong to their creators; every entry links to the original post or demo" } },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/assets/covers/cases.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/cases/",
     china: "",
@@ -448,6 +495,11 @@ const EXHIBITIONS = [
     sub:   "第三轮 · 20 道 Astra 原题，一字不改交给 Opus 5.5 盲做",
     promptLabel: "对打流程 Prompt",
     desc:  "从公开仓库挑出 20 件带原始 prompt 的 GPT-6 Astra 作品，prompt 原封不动交给 Opus 5.5 的隔离子代理盲做（看不到原作）；两边用同一脚本截图，再由只看到「作品 A / B」的评审代理按五项打分，并抽题换标签复核。页面写明了这场比赛哪里不公平。",
+    credit: { rel: "redo", kind: "authors", from: [
+      { by: "MiaAI-Lab（17 件）", byEn: "MiaAI-Lab (17)", url: "https://github.com/MiaAI-Lab/GPT-6-Astra-100-HTML-Files" },
+      { by: "Ayi1337（2 件）", byEn: "Ayi1337 (2)", url: "https://github.com/Ayi1337/gpt6-astra-one-shot-games" },
+      { by: "jackroc（1 件）", byEn: "jackroc (1)", url: "https://github.com/MartinDelophy/awesome-gpt-6-astra/tree/main/works/thunderfall" },
+    ], own: { zh: "原题提示词和原作的版权归各位作者", en: "Original prompts and works belong to their authors" } },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/shots/thunderfall.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/",
     china: "",
@@ -465,6 +517,7 @@ const EXHIBITIONS = [
     sub:   "对打 · 原题出自 MiaAI-Lab 的 Astra 作品「FORM — The Shape Issue」",
     promptLabel: "原题 Prompt（一字不改）",
     desc:  "不对称三栏的设计杂志封面：巨大报头、两行衬线标题、红色圆盘雕塑；悬停时一环散成六环球、圆盘转成刀片，「编辑来信」展开一篇约 800 字的文章。纯 CSS 3D，字体内联。",
+    credit: { rel: "redo", kind: "prompt", from: [{ work: "FORM — The Shape Issue", url: "https://miaai-lab.github.io/GPT-6-Astra-100-HTML-Files/002-form-editorial.html", by: "MiaAI-Lab", byUrl: "https://github.com/MiaAI-Lab/GPT-6-Astra-100-HTML-Files" }], own: "noLicense" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/shots/form-editorial.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/works/form-editorial/index.html",
     china: "",
@@ -482,6 +535,7 @@ const EXHIBITIONS = [
     sub:   "对打 · 原题出自 MiaAI-Lab 的 Astra 作品「Abyss — Listen to the Deep」",
     promptLabel: "原题 Prompt（一字不改）",
     desc:  "三栏深海声呐控制台：锥形渐变扫描雷达，扫过时目标亮起再衰减；三个信号可点可按 1/2/3，三栏联动显示虚构目标的名称、方位、频率、频谱瀑布与深度。",
+    credit: { rel: "redo", kind: "prompt", from: [{ work: "Abyss — Listen to the Deep", url: "https://miaai-lab.github.io/GPT-6-Astra-100-HTML-Files/005-abyss-sonar.html", by: "MiaAI-Lab", byUrl: "https://github.com/MiaAI-Lab/GPT-6-Astra-100-HTML-Files" }], own: "noLicense" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/shots/abyss-sonar.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/works/abyss-sonar/index.html",
     china: "",
@@ -499,6 +553,7 @@ const EXHIBITIONS = [
     sub:   "对打 · 原题出自 MiaAI-Lab 的 Astra 作品「Pelagia — A Ballet Without Gravity」",
     promptLabel: "原题 Prompt（一字不改）",
     desc:  "三只大小不同的水母在靛蓝海水里错相位漂游：伞体收缩、内部器官发光、17 节链式触手逐节延迟摆动；色相用 @property 平滑过渡。纯 CSS 绘制。",
+    credit: { rel: "redo", kind: "prompt", from: [{ work: "Pelagia — A Ballet Without Gravity", url: "https://miaai-lab.github.io/GPT-6-Astra-100-HTML-Files/017-jellyfish-ballet.html", by: "MiaAI-Lab", byUrl: "https://github.com/MiaAI-Lab/GPT-6-Astra-100-HTML-Files" }], own: "noLicense" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/shots/jellyfish-ballet.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/works/jellyfish-ballet/index.html",
     china: "",
@@ -516,6 +571,7 @@ const EXHIBITIONS = [
     sub:   "对打 · 原题出自 MiaAI-Lab 的 Astra 作品「Chroma Field — Soft Collisions」",
     promptLabel: "原题 Prompt（一字不改）",
     desc:  "炭灰外壳的渐变网格工作台：10 个模糊色团互相柔和碰撞，拖动的光把颜色推开；两层 SVG 湍流纹理，右侧检查器有三个取色器、光位与颗粒强度。",
+    credit: { rel: "redo", kind: "prompt", from: [{ work: "Chroma Field — Soft Collisions", url: "https://miaai-lab.github.io/GPT-6-Astra-100-HTML-Files/020-chroma-field.html", by: "MiaAI-Lab", byUrl: "https://github.com/MiaAI-Lab/GPT-6-Astra-100-HTML-Files" }], own: "noLicense" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/shots/chroma-field.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/works/chroma-field/index.html",
     china: "",
@@ -533,6 +589,7 @@ const EXHIBITIONS = [
     sub:   "对打 · 原题出自 MiaAI-Lab 的 Astra 作品「Aeroform — Built for What's Next」",
     promptLabel: "原题 Prompt（一字不改）",
     desc:  "4 页的概念跑鞋展示：手绘内联 SVG 跑鞋（网眼鞋面、交叉鞋带、尾翼、分层鞋底与齿纹），三套配色切换，爆炸视图沿鞋身倾斜方向拆成三层。",
+    credit: { rel: "redo", kind: "prompt", from: [{ work: "Aeroform — Built for What's Next", url: "https://miaai-lab.github.io/GPT-6-Astra-100-HTML-Files/025-aero-form.html", by: "MiaAI-Lab", byUrl: "https://github.com/MiaAI-Lab/GPT-6-Astra-100-HTML-Files" }], own: "noLicense" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/shots/aero-form.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/works/aero-form/index.html",
     china: "",
@@ -550,6 +607,7 @@ const EXHIBITIONS = [
     sub:   "对打 · 原题出自 MiaAI-Lab 的 Astra 作品「Small Is Spectacular」",
     promptLabel: "原题 Prompt（一字不改）",
     desc:  "「SUN / DUST」花粉图版：SVG 真 3D 投影的花粉粒，转动时刺从边缘翻过来，三个标注跟着走；放大滑块按光学视场换算，比例尺实时更新。",
+    credit: { rel: "redo", kind: "prompt", from: [{ work: "Small Is Spectacular", url: "https://miaai-lab.github.io/GPT-6-Astra-100-HTML-Files/029-pollen-atlas.html", by: "MiaAI-Lab", byUrl: "https://github.com/MiaAI-Lab/GPT-6-Astra-100-HTML-Files" }], own: "noLicense" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/shots/pollen-atlas.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/works/pollen-atlas/index.html",
     china: "",
@@ -568,6 +626,7 @@ const EXHIBITIONS = [
     sub:   "对打 · 原题出自 MiaAI-Lab 的 Astra 作品「Totality」",
     promptLabel: "原题 Prompt（一字不改）",
     desc:  "日全食展厅：按真实圆面交叠计算遮挡率与食分，依次报告各接触阶段、钻石环与贝利珠；月亮越接近对齐走得越慢，钻石环一闪后日冕与 TOTALITY 同时亮起。",
+    credit: { rel: "redo", kind: "prompt", from: [{ work: "Totality", url: "https://miaai-lab.github.io/GPT-6-Astra-100-HTML-Files/034-eclipse-chamber.html", by: "MiaAI-Lab", byUrl: "https://github.com/MiaAI-Lab/GPT-6-Astra-100-HTML-Files" }], own: "noLicense" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/shots/eclipse-chamber.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/works/eclipse-chamber/index.html",
     china: "",
@@ -585,6 +644,7 @@ const EXHIBITIONS = [
     sub:   "对打 · 原题出自 MiaAI-Lab 的 Astra 作品「One Light, Infinite Color」",
     promptLabel: "原题 Prompt（一字不改）",
     desc:  "白光斜射入三棱镜散成六色光谱：按斯涅尔定律逐色计算光路，入射角小时蓝紫光在棱镜内全反射；实时显示入射角、偏向角与张角，手机竖屏整条光路转 90°。",
+    credit: { rel: "redo", kind: "prompt", from: [{ work: "One Light, Infinite Color", url: "https://miaai-lab.github.io/GPT-6-Astra-100-HTML-Files/038-prism-studio.html", by: "MiaAI-Lab", byUrl: "https://github.com/MiaAI-Lab/GPT-6-Astra-100-HTML-Files" }], own: "noLicense" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/shots/prism-studio.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/works/prism-studio/index.html",
     china: "",
@@ -602,6 +662,7 @@ const EXHIBITIONS = [
     sub:   "对打 · 原题出自 MiaAI-Lab 的 Astra 作品「Follow the Golden Angle」",
     promptLabel: "原题 Prompt（一字不改）",
     desc:  "987 粒种子的 Vogel 向日葵：滑块在 130°–145° 之间调发散角，一键平滑回到黄金角；解说文字按当前角度实时计算生成，而不是几段固定文案切换。",
+    credit: { rel: "redo", kind: "prompt", from: [{ work: "Follow the Golden Angle", url: "https://miaai-lab.github.io/GPT-6-Astra-100-HTML-Files/040-solar-garden.html", by: "MiaAI-Lab", byUrl: "https://github.com/MiaAI-Lab/GPT-6-Astra-100-HTML-Files" }], own: "noLicense" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/shots/solar-garden.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/works/solar-garden/index.html",
     china: "",
@@ -619,6 +680,7 @@ const EXHIBITIONS = [
     sub:   "对打 · 原题出自 MiaAI-Lab 的 Astra 作品「Where Ink Goes」",
     promptLabel: "原题 Prompt（一字不改）",
     desc:  "水彩墨晕：Canvas 递归多边形变形、每朵 28 层半透明叠加，边缘积色、潮线与纸纹颗粒，multiply 分层合成；近看像真水彩。",
+    credit: { rel: "redo", kind: "prompt", from: [{ work: "Where Ink Goes", url: "https://miaai-lab.github.io/GPT-6-Astra-100-HTML-Files/049-ink-diffusion.html", by: "MiaAI-Lab", byUrl: "https://github.com/MiaAI-Lab/GPT-6-Astra-100-HTML-Files" }], own: "noLicense" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/shots/ink-diffusion.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/works/ink-diffusion/index.html",
     china: "",
@@ -637,6 +699,7 @@ const EXHIBITIONS = [
     sub:   "对打 · 原题出自 MiaAI-Lab 的 Astra 作品「Equal — A Study in Pressure」",
     promptLabel: "原题 Prompt（一字不改）",
     desc:  "玻璃 U 形管按毫米 1:1 绘制：带符号的压差滑块（±2000 Pa）按 Δh = ΔP/(ρg) 推动两侧液面，压强表与高度表双指针联动，附示意模型说明。",
+    credit: { rel: "redo", kind: "prompt", from: [{ work: "Equal — A Study in Pressure", url: "https://miaai-lab.github.io/GPT-6-Astra-100-HTML-Files/052-hydraulic-balance.html", by: "MiaAI-Lab", byUrl: "https://github.com/MiaAI-Lab/GPT-6-Astra-100-HTML-Files" }], own: "noLicense" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/shots/hydraulic-balance.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/works/hydraulic-balance/index.html",
     china: "",
@@ -654,6 +717,7 @@ const EXHIBITIONS = [
     sub:   "对打 · 原题出自 MiaAI-Lab 的 Astra 作品「Beyond — Think Outside the Cube」",
     promptLabel: "原题 Prompt（一字不改）",
     desc:  "超立方体展品：16 顶点 32 棱，XW 平面旋转，4D→3D→屏幕两次透视；角度刻度盘、读数与实时 4×4 旋转矩阵联动，可拖拽环视、点顶点看坐标。",
+    credit: { rel: "redo", kind: "prompt", from: [{ work: "Beyond — Think Outside the Cube", url: "https://miaai-lab.github.io/GPT-6-Astra-100-HTML-Files/064-fourth-dimension.html", by: "MiaAI-Lab", byUrl: "https://github.com/MiaAI-Lab/GPT-6-Astra-100-HTML-Files" }], own: "noLicense" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/shots/fourth-dimension.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/works/fourth-dimension/index.html",
     china: "",
@@ -671,6 +735,7 @@ const EXHIBITIONS = [
     sub:   "对打 · 原题出自 MiaAI-Lab 的 Astra 作品「Equilibrium / Mobile Study」",
     promptLabel: "原题 Prompt（一字不改）",
     desc:  "三级悬挂动态雕塑：吊线始终铅垂，拖动主梁后下面两级臂延迟回摆，墙上带投影；滑块绕悬挂点转动主梁并实时报告角度与状态。",
+    credit: { rel: "redo", kind: "prompt", from: [{ work: "Equilibrium / Mobile Study", url: "https://miaai-lab.github.io/GPT-6-Astra-100-HTML-Files/070-kinetic-balance.html", by: "MiaAI-Lab", byUrl: "https://github.com/MiaAI-Lab/GPT-6-Astra-100-HTML-Files" }], own: "noLicense" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/shots/kinetic-balance.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/works/kinetic-balance/index.html",
     china: "",
@@ -688,6 +753,7 @@ const EXHIBITIONS = [
     sub:   "对打 · 原题出自 MiaAI-Lab 的 Astra 作品「Tsugi — The Beauty of Repair」",
     promptLabel: "原题 Prompt（一字不改）",
     desc:  "金继致敬：俯视青白釉茶碗上 11 条分叉裂纹与一处口沿崩口，点击后金线沿裂纹流动描金，分支等金线流到岔口才亮起；右下是手绘 SVG 的「金」字。",
+    credit: { rel: "redo", kind: "prompt", from: [{ work: "Tsugi — The Beauty of Repair", url: "https://miaai-lab.github.io/GPT-6-Astra-100-HTML-Files/077-golden-repair.html", by: "MiaAI-Lab", byUrl: "https://github.com/MiaAI-Lab/GPT-6-Astra-100-HTML-Files" }], own: "noLicense" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/shots/golden-repair.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/works/golden-repair/index.html",
     china: "",
@@ -705,6 +771,7 @@ const EXHIBITIONS = [
     sub:   "对打 · 原题出自 MiaAI-Lab 的 Astra 作品「Ringworld — The Geometry of Saturn」",
     promptLabel: "原题 Prompt（一字不改）",
     desc:  "土星肖像：逐像素着色的本体与计算出的环影 / 星影，环纹任何倾角都不闪烁，负角时切到背光面；±35° 视角滑杆与三格仪器坞，标明 not to scale。",
+    credit: { rel: "redo", kind: "prompt", from: [{ work: "Ringworld — The Geometry of Saturn", url: "https://miaai-lab.github.io/GPT-6-Astra-100-HTML-Files/084-ring-world.html", by: "MiaAI-Lab", byUrl: "https://github.com/MiaAI-Lab/GPT-6-Astra-100-HTML-Files" }], own: "noLicense" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/shots/ring-world.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/works/ring-world/index.html",
     china: "",
@@ -722,6 +789,7 @@ const EXHIBITIONS = [
     sub:   "对打 · 原题出自 MiaAI-Lab 的 Astra 作品「Between Mountains」",
     promptLabel: "原题 Prompt（一字不改）",
     desc:  "水墨山水：种子噪声生成的层叠山体、皴擦笔触与苔点、镜像倒影，雾气滑杆统一控制分层雾；配孟浩然《宿建德江》题诗与印章，手机上改成竖幅立轴构图。",
+    credit: { rel: "redo", kind: "prompt", from: [{ work: "Between Mountains", url: "https://miaai-lab.github.io/GPT-6-Astra-100-HTML-Files/091-ink-mountains.html", by: "MiaAI-Lab", byUrl: "https://github.com/MiaAI-Lab/GPT-6-Astra-100-HTML-Files" }], own: "noLicense" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/shots/ink-mountains.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/works/ink-mountains/index.html",
     china: "",
@@ -739,6 +807,7 @@ const EXHIBITIONS = [
     sub:   "对打 · 原题出自 MiaAI-Lab 的 Astra 作品「Ferro — Invisible Forces」",
     promptLabel: "原题 Prompt（一字不改）",
     desc:  "约 1700 根双色小磁针跟随一对源点 / 汇点的磁场排列；拖动磁极、方向键移动，反转极性时磁针从磁极向外波浪式翻转，静止后停止绘制省电。",
+    credit: { rel: "redo", kind: "prompt", from: [{ work: "Ferro — Invisible Forces", url: "https://miaai-lab.github.io/GPT-6-Astra-100-HTML-Files/096-magnetic-matter.html", by: "MiaAI-Lab", byUrl: "https://github.com/MiaAI-Lab/GPT-6-Astra-100-HTML-Files" }], own: "noLicense" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/shots/magnetic-matter.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/works/magnetic-matter/index.html",
     china: "",
@@ -756,6 +825,7 @@ const EXHIBITIONS = [
     sub:   "对打 · 原题出自 Ayi1337 的 Astra 作品「瓜体实验室」",
     promptLabel: "原题 Prompt（一字不改）",
     desc:  "「瓜冻实验室」：每颗水果是一团体积守恒的果冻，静置凝固、受挤受砸变稀流进缝隙，同类相碰融成一颗；「摇一摇」让整瓶变稀后重新沉底。自写质点物理。",
+    credit: { rel: "redo", kind: "prompt", from: [{ work: "瓜体实验室", url: "https://melon-game.jack-514.chatgpt.site", by: "Ayi1337", byUrl: "https://github.com/Ayi1337/gpt6-astra-one-shot-games", workEn: "Melon Lab" }], own: "noLicense" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/shots/melon-lab.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/works/melon-lab/index.html",
     china: "",
@@ -774,6 +844,7 @@ const EXHIBITIONS = [
     sub:   "对打 · 原题出自 Ayi1337 的 Astra 作品「Mosswing」",
     promptLabel: "原题 Prompt（一字不改）",
     desc:  "3D 版 tap-to-flap：长着叶子翅膀的苔藓球穿过黄昏沼泽里的苔藓石柱，缺口由青色发光水晶标出；水面实时倒影、雾融进天空，three.js 整库内联进单个 HTML，音效实时合成。",
+    credit: { rel: "redo", kind: "prompt", from: [{ work: "Mosswing", url: "https://mosswing-quiet-flight.jack-514.chatgpt.site/", by: "Ayi1337", byUrl: "https://github.com/Ayi1337/gpt6-astra-one-shot-games" }], own: "noLicense" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/shots/mosswing.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/works/mosswing/index.html",
     china: "",
@@ -791,6 +862,7 @@ const EXHIBITIONS = [
     sub:   "对打 · 原题出自 jackroc 的 Astra 作品「雷霆战机 · 天穹远征 / THUNDERFALL」",
     promptLabel: "原题 Prompt（一字不改）",
     desc:  "雷电风格竖版射击：三款战机，蓝绿紫金四色武器掉落并在屏内飘荡约 10 秒，预警后扫射的激光与摆动 / 弯曲 / 分裂的漂移弹，五关各有三阶段 BOSS；手机拖动操控、自动射击。",
+    credit: { rel: "redo", kind: "prompt", from: [{ work: "雷霆战机 · 天穹远征 / THUNDERFALL", url: "https://thunderfall.vercel.app/", by: "jackroc", byUrl: "https://github.com/jackroc", workEn: "Thunderfall" }], own: "cc0" },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/shots/thunderfall.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/astra-vs-opus/battle/works/thunderfall/index.html",
     china: "",
@@ -807,6 +879,15 @@ const EXHIBITIONS = [
     titleEn: "Prompt → Result: Recreating Tripo 3D Prompts",
     subEn:   "Seven Three.js prompts · one-shot / fixed / v3 polished, side by side",
     descEn:  "Seven Three.js prompts from Tripo's \u201c3D Prompts\u201d were handed verbatim to Claude Opus 5.5. The one-shot results are kept as they came out, black screens and errors included; each was then fixed until it was shippable, and then taken further in a v3. The Cyclops island swaps in six AI-generated true-3D models, with the hero and the giant auto-rigged and given run, jump and ground-slam animations; the portfolio chapter is rebuilt from an AI reference image; the pirate ship, cherry-blossom valley, Paris main menu and realistic mountain scene rely only on hand-written shaders, delivering light through sailcloth, valley mist and moonbeams, riveted steel girders and lens streaks, aerial perspective and light shafts through a mountain pass. Every chapter lets you switch between the three versions and run the result live, with a step-by-step tutorial for beginners and a model-asset section (an animation-switching viewer, cost, polygon count and file size).",
+    credit: { rel: "redo", kind: "prompts", from: [
+      { work: "海盗船", workEn: "Pirate ship", url: "https://www.tripo3d.ai/3d-prompts/claude-opus-5-5-2102533729746882985", by: "Vib3Coded" },
+      { work: "樱花谷", workEn: "Cherry blossom valley", url: "https://www.tripo3d.ai/3d-prompts/claude-opus-5-5-2102565403109085669", by: "宝玉", byEn: "Baoyu @dotey" },
+      { work: "史前岛", workEn: "Prehistoric island", url: "https://www.tripo3d.ai/3d-prompts/claude-opus-5-5-2102450239923720440", by: "Vib3Coded" },
+      { work: "主菜单", workEn: "Main menu", url: "https://www.tripo3d.ai/3d-prompts/claude-opus-5-5-2102544196808667471", by: "Majid Manzarpour" },
+      { work: "写实山景", workEn: "Photoreal landscape", url: "https://www.tripo3d.ai/3d-prompts/photorealistic-three-js-landscape-2094871858206191667", by: "Alix Ollivier" },
+      { work: "作品集", workEn: "Portfolio", url: "https://www.tripo3d.ai/3d-prompts/reference-driven-three-js-portfolio-2095104073590808644", by: "Meng To" },
+      { work: "独眼巨人岛", workEn: "The Cyclops' Island", url: "https://www.tripo3d.ai/3d-prompts/cyclops-island-threejs-game", by: "Jared，改编自 Jason Chew", byEn: "Jared, remixed from Jason Chew" },
+    ], own: { zh: "提示词的版权归各位作者", en: "Prompts belong to their authors" } },
     cover: "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/tripo-3d-showcase/media/cover.jpg",
     intl:  "https://sunxiaoxi2039-star.github.io/website-showcase-sites/ideas/tripo-3d-showcase/",
     china: ""
@@ -826,7 +907,7 @@ const I18N = {
     toggle: "EN",
     count: n => n + " 个展览",
     heroTitle: "网站画廊",
-    heroText: "收藏可以亲自体验的网站，也留下制作它们的起点。三个新案例附制作 Prompt，可在首页直接阅读、复制，再打开成品对照探索。",
+    heroText: "收藏可以亲自体验的网站，也留下制作它们的起点。三个新案例附制作 Prompt，可在首页直接阅读、复制，再打开成品对照探索。照着别人作品做的，都写明了原作者和链接。",
     colNum: "编号", colEx: "展览", colLink: "入口",
     open: t => "打开" + t,
     badge: "成功案例 · 附制作 Prompt",
@@ -835,6 +916,13 @@ const I18N = {
     copied: "已复制 ✓", copiedStatus: "已复制完整 Prompt",
     selectFallback: "已选中全文，请按 Ctrl+C / ⌘C 复制",
     source: "参考来源 ↗",
+    rights: "临摹和同题重做的作品，原作版权归各位原作者",
+    credit: {
+      rel: { copy: "临摹练习", copyUnofficial: "临摹练习（非官方）", redo: "同题重做", index: "索引", archive: "存档", material: "引用素材" },
+      kind: { work: "原作", site: "原站", prompt: "原题", prompts: "原题", source: "来源", authors: "原作者" },
+      own: { author: "版权归原作者", authors: "原作版权归各位作者", mitGremlin: "原作按 MIT 公开，© Token-Gremlin", cc0: "原作按 CC0 1.0 公开", noLicense: "提示词和原作的版权归原作者，原仓没写许可证" },
+      colon: "：", sep: "、", solo: (work, by) => work + "，作者 " + by, many: (work, by) => work + "（" + by + "）",
+    },
     tagLocal: "本地", tagIntl: "国际", tagChina: "中国", openWork: "打开作品", pending: "待发布",
     labels: {},
   },
@@ -844,7 +932,7 @@ const I18N = {
     toggle: "中",
     count: n => n + (n === "01" ? " exhibition" : " exhibitions"),
     heroTitle: "Website Gallery",
-    heroText: "A collection of websites you can explore for yourself — and the starting points that made them. Cases marked with a prompt let you read and copy it right here, then open the finished site to compare.",
+    heroText: "A collection of websites you can explore for yourself — and the starting points that made them. Cases marked with a prompt let you read and copy it right here, then open the finished site to compare. Anything based on someone else's work names the author and links to the original.",
     colNum: "No.", colEx: "Exhibition", colLink: "Links",
     open: t => "Open " + t,
     badge: "Case study · Build prompt included",
@@ -853,6 +941,13 @@ const I18N = {
     copied: "Copied ✓", copiedStatus: "Full prompt copied",
     selectFallback: "Full text selected — press Ctrl+C / ⌘C to copy",
     source: "Source ↗",
+    rights: "Original works behind the practice copies and remakes belong to their authors",
+    credit: {
+      rel: { copy: "Practice copy", copyUnofficial: "Practice copy (unofficial)", redo: "Same-prompt remake", index: "Index", archive: "Archive", material: "Borrowed material" },
+      kind: { work: "Original", site: "Original site", prompt: "Original prompt", prompts: "Original prompts", source: "Source", authors: "Original authors" },
+      own: { author: "Rights belong to the original author", authors: "Original works belong to their authors", mitGremlin: "Original released under MIT, © Token-Gremlin", cc0: "Original released under CC0 1.0", noLicense: "Prompt and original work belong to the author; the source repo states no licence" },
+      colon: ": ", sep: ", ", solo: (work, by) => work + " by " + by, many: (work, by) => work + " (" + by + ")",
+    },
     tagLocal: "Local", tagIntl: "Global", tagChina: "China", openWork: "Open work", pending: "Coming soon",
     transNote: "English translation (for reference)",
     showOriginal: "Show original", showTranslation: "Show English translation",
@@ -878,6 +973,20 @@ const resolveEntry = url => localPreview && url?.startsWith("https://sunxiaoxi20
   ? url.replace("https://sunxiaoxi2039-star.github.io/website-showcase-sites/", "../website-showcase-sites/") : url;
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
+/* ── 出处 / Credit：按当前语言把 credit 拼成一行 ─────────────────── */
+function creditHtml(c) {
+  if (!c) return "";
+  const T = I18N[lang].credit;
+  const link = (text, url) => url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noreferrer">${escapeHtml(text)} ↗</a>` : escapeHtml(text);
+  const from = c.from.map(f => {
+    if (!f.work) return link(pick(f, "by"), f.url);
+    const work = link(pick(f, "work"), f.url);
+    return f.by ? T[c.from.length > 1 ? "many" : "solo"](work, link(pick(f, "by"), f.byUrl)) : work;
+  }).join(T.sep);
+  const own = typeof c.own === "object" ? c.own[lang] : T.own[c.own || "author"];
+  return `<p class="ex-credit"><b>${T.rel[c.rel]}</b> · ${T.kind[c.kind || "work"]}${T.colon}${from} · ${escapeHtml(own)}</p>`;
+}
+
 function renderList() {
   const T = I18N[lang];
   list.textContent = "";
@@ -900,6 +1009,7 @@ function renderList() {
         <h2 class="ex-title serif"><a href="${ex.intl}" target="_blank" rel="noreferrer">${escapeHtml(title)}</a></h2>
         <div class="ex-sub">${escapeHtml(pick(ex, "sub"))}</div>
         <p class="ex-desc">${escapeHtml(pick(ex, "desc"))}</p>
+        ${creditHtml(ex.credit)}
         ${ex.prompt ? `<details class="prompt-box"${closedPrompts.has(i) ? '' : ' open'}>
           <summary>Prompt · ${escapeHtml(pick(ex, "promptLabel"))}</summary>
           <div class="prompt-content">
